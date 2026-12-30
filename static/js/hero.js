@@ -1,6 +1,9 @@
-// 3D hero: a wireframe core, an orbiting shell and a particle field, drawn with Three.js.
-// Pauses when the canvas is off screen or the tab is hidden, and disposes GPU resources on teardown.
+// 3D hero: a night road seen from the driver's seat. Lane dashes flow toward the viewer,
+// edge lines and a perspective grid give depth, and a low amber sun sits on the horizon.
+// Pauses when off screen or the tab is hidden; GPU resources are released on dispose().
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+
+const BG = 0x07070d;
 
 export function mountHero(canvas) {
   let renderer;
@@ -14,46 +17,44 @@ export function mountHero(canvas) {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
-  camera.position.z = 7;
+  scene.fog = new THREE.Fog(BG, 7, 26);
 
-  const cyan = new THREE.Color("#22d3ee");
-  const violet = new THREE.Color("#8b5cf6");
-  const amber = new THREE.Color("#f59e0b");
+  const camera = new THREE.PerspectiveCamera(58, 1, 0.1, 120);
+  camera.position.set(0, 1.5, 5);
 
-  const group = new THREE.Group();
-  const core = new THREE.Mesh(
-    new THREE.IcosahedronGeometry(1.5, 2),
-    new THREE.MeshBasicMaterial({ color: cyan, wireframe: true, transparent: true, opacity: 0.6 })
-  );
-  const shell = new THREE.Mesh(
-    new THREE.IcosahedronGeometry(2.3, 0),
-    new THREE.MeshBasicMaterial({ color: violet, wireframe: true, transparent: true, opacity: 0.3 })
-  );
-  group.add(core, shell);
-  scene.add(group);
+  // Perspective grid on the ground plane.
+  const grid = new THREE.GridHelper(90, 45, 0x2b2350, 0x15152b);
+  grid.position.y = 0;
+  scene.add(grid);
 
-  const count = isSmall ? 350 : 900;
-  const positions = new Float32Array(count * 3);
-  for (let i = 0; i < count; i += 1) {
-    const radius = 3 + Math.random() * 4;
-    const theta = Math.random() * Math.PI * 2;
-    const phi = Math.acos(2 * Math.random() - 1);
-    positions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
-    positions[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
-    positions[i * 3 + 2] = radius * Math.cos(phi);
-  }
-  const particleGeometry = new THREE.BufferGeometry();
-  particleGeometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-  const particleMaterial = new THREE.PointsMaterial({
-    color: amber,
-    size: 0.035,
-    transparent: true,
-    opacity: 0.8,
-    depthWrite: false,
+  // Solid edge lines of the road.
+  const edgePoints = [];
+  [-2.6, 2.6].forEach((x) => {
+    edgePoints.push(new THREE.Vector3(x, 0.01, -70), new THREE.Vector3(x, 0.01, 6));
   });
-  const particles = new THREE.Points(particleGeometry, particleMaterial);
-  scene.add(particles);
+  const edgeGeometry = new THREE.BufferGeometry().setFromPoints(edgePoints);
+  const edgeMaterial = new THREE.LineBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.45 });
+  const edges = new THREE.LineSegments(edgeGeometry, edgeMaterial);
+  scene.add(edges);
+
+  // Centre dashes: one InstancedMesh, moved on the CPU each frame (cheap at this count).
+  const dashCount = isSmall ? 16 : 26;
+  const spacing = 2.4;
+  const cycle = dashCount * spacing;
+  const dashGeometry = new THREE.PlaneGeometry(0.1, 1.1);
+  dashGeometry.rotateX(-Math.PI / 2);
+  const dashMaterial = new THREE.MeshBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.85 });
+  const dashes = new THREE.InstancedMesh(dashGeometry, dashMaterial, dashCount);
+  scene.add(dashes);
+  const matrix = new THREE.Matrix4();
+
+  // Low amber sun on the horizon.
+  const sun = new THREE.Mesh(
+    new THREE.CircleGeometry(2.2, 64),
+    new THREE.MeshBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.16, depthWrite: false })
+  );
+  sun.position.set(0, 1.4, -38);
+  scene.add(sun);
 
   const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
   const onPointerMove = (event) => {
@@ -81,14 +82,21 @@ export function mountHero(canvas) {
   const render = () => {
     frameId = requestAnimationFrame(render);
     const time = (performance.now() - start) / 1000;
-    pointer.x += (pointer.targetX - pointer.x) * 0.05;
-    pointer.y += (pointer.targetY - pointer.y) * 0.05;
 
-    group.rotation.y = time * 0.15 + pointer.x * 0.6;
-    group.rotation.x = pointer.y * 0.35;
-    core.rotation.z = time * 0.2;
-    shell.rotation.y = -time * 0.1;
-    particles.rotation.y = -time * 0.04;
+    pointer.x += (pointer.targetX - pointer.x) * 0.04;
+    pointer.y += (pointer.targetY - pointer.y) * 0.04;
+    camera.position.x = pointer.x * 1.2;
+    camera.position.y = 1.5 - pointer.y * 0.4;
+    camera.lookAt(pointer.x * 0.6, 0.9, -12);
+
+    // Dashes travel toward the viewer and wrap around at the far end.
+    for (let i = 0; i < dashCount; i += 1) {
+      const travelled = (time * 9 + i * spacing) % cycle;
+      const z = 4 - travelled;
+      matrix.makeTranslation(0, 0.01, z);
+      dashes.setMatrixAt(i, matrix);
+    }
+    dashes.instanceMatrix.needsUpdate = true;
 
     renderer.render(scene, camera);
   };
@@ -125,12 +133,15 @@ export function mountHero(canvas) {
       document.removeEventListener("visibilitychange", onVisibilityChange);
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
-      core.geometry.dispose();
-      core.material.dispose();
-      shell.geometry.dispose();
-      shell.material.dispose();
-      particleGeometry.dispose();
-      particleMaterial.dispose();
+      grid.geometry.dispose();
+      grid.material.dispose();
+      edgeGeometry.dispose();
+      edgeMaterial.dispose();
+      dashGeometry.dispose();
+      dashMaterial.dispose();
+      dashes.dispose();
+      sun.geometry.dispose();
+      sun.material.dispose();
       renderer.dispose();
     },
   };

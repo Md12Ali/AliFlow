@@ -361,7 +361,22 @@ async function initHeroScene() {
   }
 }
 
+/* ---------- Live API status: proves the back end is serving data ---------- */
+async function initApiStatus() {
+  const target = document.getElementById("api-status");
+  if (!target) return;
+  try {
+    const response = await fetch("/api/projects/", { headers: { Accept: "application/json" } });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    target.textContent = `Live: the project API is serving ${data.count} published projects right now.`;
+  } catch {
+    target.textContent = "The project API is not reachable at the moment.";
+  }
+}
+
 /* ---------- Boot ---------- */
+initApiStatus();
 initNav();
 initReveal();
 initTilt();

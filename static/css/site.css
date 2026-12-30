@@ -19,10 +19,7 @@ body {
   font-size: var(--text-base);
   line-height: 1.6;
   color: var(--color-text);
-  background:
-    radial-gradient(1200px 600px at 10% -10%, rgba(139, 92, 246, 0.16), transparent 60%),
-    radial-gradient(900px 500px at 110% 10%, rgba(34, 211, 238, 0.12), transparent 60%),
-    var(--color-bg);
+  background: var(--color-bg);
   overflow-x: hidden;
 }
 
@@ -109,11 +106,22 @@ main:focus {
   color: var(--color-cyan);
 }
 
-.grad {
-  background: var(--gradient-brand);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+.underline {
+  background-image: linear-gradient(var(--color-cyan), var(--color-cyan));
+  background-repeat: no-repeat;
+  background-size: 100% 0.12em;
+  background-position: 0 92%;
+}
+
+/* Film grain over the whole page: gives the surface a printed texture rather than a flat gradient */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* Header */
@@ -223,8 +231,11 @@ main:focus {
 
 .btn-primary {
   color: #05050a;
-  background: var(--gradient-brand);
-  box-shadow: var(--glow-cyan);
+  background: var(--color-cyan);
+}
+
+.btn-primary:hover {
+  background: #67e8f9;
 }
 
 .btn-ghost {
@@ -390,12 +401,12 @@ main:focus {
   inset: -1px;
   border-radius: inherit;
   padding: 1px;
-  background: var(--gradient-brand);
+  background: var(--color-amber);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;
-  opacity: 0.55;
+  opacity: 0.35;
 }
 
 .card-inner {
@@ -828,6 +839,66 @@ main:focus {
 
   .testimonials {
     grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Numbers, about, live status */
+.numbers {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: 1fr;
+  margin: 0;
+  padding: var(--space-6) 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.numbers div {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.numbers dt {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.numbers dd {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+.about-grid {
+  display: grid;
+  gap: var(--space-8);
+  grid-template-columns: 1fr;
+}
+
+.about-grid h2 {
+  font-size: var(--text-h2);
+  margin-top: var(--space-2);
+}
+
+.about-copy p {
+  color: var(--color-muted);
+  font-size: var(--text-lg);
+}
+
+.api-status {
+  margin-top: var(--space-8);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--color-success);
+}
+
+@media (min-width: 768px) {
+  .numbers {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .about-grid {
+    grid-template-columns: 5fr 7fr;
   }
 }
 

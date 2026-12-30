@@ -9,26 +9,39 @@
     <div class="hero-fallback" data-speed="-0.12"></div>
   </div>
   <div class="container hero-copy">
-    <p class="eyebrow reveal">Full-stack engineering &middot; Brand &amp; UI design</p>
+    <p class="eyebrow reveal">Django developer &middot; Driving instructor</p>
     <h1 id="hero-title" class="display reveal">
-      Django, Python and JavaScript products that <span class="grad">look as sharp as they run.</span>
+      I build web apps for real businesses, and I know what a <span class="underline">clear route</span> looks like.
     </h1>
     <p class="lead reveal">
-      I build full-stack web apps on Django and PostgreSQL with modern front-end code, then design the brand and interface around them.
+      I work full-stack with Django, Python, PostgreSQL and JavaScript. I also teach people to drive every week, so I am used to explaining things plainly and checking the details that matter.
     </p>
     <div class="cta-row reveal">
-      <a class="btn btn-primary magnetic" href="#work">Explore projects</a>
-      <a class="btn btn-ghost magnetic" href="#contact">Commission work</a>
+      <a class="btn btn-primary magnetic" href="#work">See the work</a>
+      <a class="btn btn-ghost magnetic" href="#contact">Start a project</a>
     </div>
+    <p class="api-status reveal" id="api-status" role="status">Checking the live project API&hellip;</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="numbers-title">
+  <div class="container">
+    <h2 id="numbers-title" class="sr-only">By the numbers</h2>
+    <dl class="numbers">
+      <div class="reveal"><dt>Projects in this portfolio</dt><dd>{{ projects|length }}</dd></div>
+      <div class="reveal"><dt>Automated tests on this site</dt><dd>13</dd></div>
+      <div class="reveal"><dt>Back end</dt><dd>Django 5.2 with a JSON API</dd></div>
+      <div class="reveal"><dt>Database</dt><dd>PostgreSQL, with SQLite for local work</dd></div>
+    </dl>
   </div>
 </section>
 
 <section id="work" class="section" aria-labelledby="work-title">
   <div class="container">
     <header class="section-head reveal">
-      <p class="eyebrow">Selected work</p>
-      <h2 id="work-title">Real projects, with repos and live links</h2>
-      <p class="muted">Filter by category, then open any case study for architecture notes and key metrics.</p>
+      <p class="eyebrow">01 &middot; Selected work</p>
+      <h2 id="work-title">Things I have built</h2>
+      <p class="muted">Every project has a repo or a live link. Open a case study to see the architecture and what I built myself.</p>
     </header>
 
     <div class="filters" role="group" aria-label="Filter projects by category">
@@ -76,31 +89,48 @@
   </div>
 </dialog>
 
+<section id="about" class="section" aria-labelledby="about-title">
+  <div class="container about-grid">
+    <div class="reveal">
+      <p class="eyebrow">02 &middot; About</p>
+      <h2 id="about-title">Developer first, driving instructor by trade</h2>
+    </div>
+    <div class="reveal about-copy">
+      <p>
+        I hold a Level 5 Diploma in Web Application Development, and most of my work is Django back ends with clean front ends on top.
+      </p>
+      <p>
+        I also teach automatic driving lessons. That shapes how I work: I ask before I assume, I write down what we agreed, and I explain every step in words a client can follow.
+      </p>
+    </div>
+  </div>
+</section>
+
 <section id="stack" class="section" aria-labelledby="stack-title">
   <div class="container">
     <header class="section-head reveal">
-      <p class="eyebrow">Capabilities</p>
-      <h2 id="stack-title">Stack matrix</h2>
+      <p class="eyebrow">03 &middot; Toolkit</p>
+      <h2 id="stack-title">What I use day to day</h2>
     </header>
     <div class="bento">
       <article class="bento-tile bento-wide reveal">
-        <h3>Frontend</h3>
-        <ul class="tags"><li>HTML5 semantics</li><li>CSS custom properties</li><li>Responsive CSS Grid</li><li>JavaScript (ES modules)</li><li>Three.js</li></ul>
+        <h3>Front end</h3>
+        <ul class="tags"><li>HTML5</li><li>CSS custom properties</li><li>Responsive CSS Grid</li><li>JavaScript (ES modules)</li><li>Three.js</li></ul>
       </article>
       <article class="bento-tile reveal">
-        <h3>Backend / Django</h3>
+        <h3>Back end</h3>
         <ul class="tags"><li>Django 5</li><li>Python 3</li><li>Django Admin</li><li>JSON endpoints</li></ul>
       </article>
       <article class="bento-tile reveal">
-        <h3>Databases</h3>
+        <h3>Data</h3>
         <ul class="tags"><li>PostgreSQL</li><li>SQLite (local)</li><li>Migrations</li></ul>
       </article>
       <article class="bento-tile reveal">
-        <h3>Design systems</h3>
+        <h3>Design</h3>
         <ul class="tags"><li>Design tokens</li><li>Brand identity</li><li>Dark theme, WCAG AA</li></ul>
       </article>
       <article class="bento-tile bento-wide reveal">
-        <h3>QA and validation</h3>
+        <h3>Checks before launch</h3>
         <ul class="tags"><li>HTML validation</li><li>Reduced-motion support</li><li>Keyboard and focus checks</li><li>Django test suite</li><li>manage.py check</li></ul>
       </article>
     </div>
@@ -110,15 +140,15 @@
 <section id="process" class="section" aria-labelledby="process-title">
   <div class="container">
     <header class="section-head reveal">
-      <p class="eyebrow">Process</p>
-      <h2 id="process-title">From discovery to launch</h2>
+      <p class="eyebrow">04 &middot; How I work</p>
+      <h2 id="process-title">Five steps, no surprises</h2>
     </header>
     <ol class="steps">
-      <li class="step reveal"><span class="step-num">01</span><h3>Discovery</h3><p>Goals, users, scope and budget, agreed in writing before any build starts.</p></li>
-      <li class="step reveal"><span class="step-num">02</span><h3>Design</h3><p>Brand, layout and interaction direction, reviewed on real screens.</p></li>
-      <li class="step reveal"><span class="step-num">03</span><h3>Build</h3><p>Django back end and modular front end, shipped in small, reviewed increments.</p></li>
-      <li class="step reveal"><span class="step-num">04</span><h3>QA</h3><p>Validation, accessibility, performance and reduced-motion checks on real devices.</p></li>
-      <li class="step reveal"><span class="step-num">05</span><h3>Launch</h3><p>Deployed with environment-based secrets, monitored, and handed over with admin training.</p></li>
+      <li class="step reveal"><span class="step-num">01</span><h3>Talk</h3><p>We agree the goal, the users and the budget in writing before anything is built.</p></li>
+      <li class="step reveal"><span class="step-num">02</span><h3>Plan</h3><p>I sketch the data model and the pages before I write code.</p></li>
+      <li class="step reveal"><span class="step-num">03</span><h3>Build</h3><p>A Django back end and a clean front end, shipped in small steps you can test.</p></li>
+      <li class="step reveal"><span class="step-num">04</span><h3>Check</h3><p>Tests, keyboard use and mobile screens, checked before you see it.</p></li>
+      <li class="step reveal"><span class="step-num">05</span><h3>Launch</h3><p>Deployed with secrets kept out of the code, then handed over with a short walkthrough.</p></li>
     </ol>
   </div>
 </section>
@@ -142,9 +172,9 @@
 <section id="contact" class="section" aria-labelledby="contact-title">
   <div class="container contact-grid">
     <div class="reveal">
-      <p class="eyebrow">Commission work</p>
+      <p class="eyebrow">05 &middot; Contact</p>
       <h2 id="contact-title">Tell me what you are building</h2>
-      <p class="muted">Pick a scope and a rough budget. You get a confirmation straight away, and a reply within two working days.</p>
+      <p class="muted">Pick a scope and a rough budget. You get a confirmation straight away and a reply within two working days.</p>
     </div>
 
     <form id="inquiry-form" class="inquiry-form reveal" novalidate>
