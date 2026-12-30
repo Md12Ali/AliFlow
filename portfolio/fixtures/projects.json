@@ -1,0 +1,363 @@
+[
+  {
+    "model": "portfolio.category",
+    "pk": 1,
+    "fields": {
+      "name": "Web app",
+      "slug": "web-app",
+      "order": 1
+    }
+  },
+  {
+    "model": "portfolio.category",
+    "pk": 2,
+    "fields": {
+      "name": "E-commerce",
+      "slug": "e-commerce",
+      "order": 2
+    }
+  },
+  {
+    "model": "portfolio.category",
+    "pk": 3,
+    "fields": {
+      "name": "Brand & UI",
+      "slug": "brand-ui",
+      "order": 3
+    }
+  },
+  {
+    "model": "portfolio.category",
+    "pk": 4,
+    "fields": {
+      "name": "PWA",
+      "slug": "pwa",
+      "order": 4
+    }
+  },
+  {
+    "model": "portfolio.techtag",
+    "pk": 1,
+    "fields": {
+      "name": "Django",
+      "slug": "django"
+    }
+  },
+  {
+    "model": "portfolio.techtag",
+    "pk": 2,
+    "fields": {
+      "name": "Python",
+      "slug": "python"
+    }
+  },
+  {
+    "model": "portfolio.techtag",
+    "pk": 3,
+    "fields": {
+      "name": "PostgreSQL",
+      "slug": "postgresql"
+    }
+  },
+  {
+    "model": "portfolio.techtag",
+    "pk": 4,
+    "fields": {
+      "name": "JavaScript",
+      "slug": "javascript"
+    }
+  },
+  {
+    "model": "portfolio.techtag",
+    "pk": 5,
+    "fields": {
+      "name": "Stripe",
+      "slug": "stripe"
+    }
+  },
+  {
+    "model": "portfolio.techtag",
+    "pk": 6,
+    "fields": {
+      "name": "HTML/CSS",
+      "slug": "html-css"
+    }
+  },
+  {
+    "model": "portfolio.techtag",
+    "pk": 7,
+    "fields": {
+      "name": "Accessibility",
+      "slug": "accessibility"
+    }
+  },
+  {
+    "model": "portfolio.techtag",
+    "pk": 8,
+    "fields": {
+      "name": "Design systems",
+      "slug": "design-systems"
+    }
+  },
+  {
+    "model": "portfolio.techtag",
+    "pk": 9,
+    "fields": {
+      "name": "PWA",
+      "slug": "pwa"
+    }
+  },
+  {
+    "model": "portfolio.techtag",
+    "pk": 10,
+    "fields": {
+      "name": "AI-assisted",
+      "slug": "ai-assisted"
+    }
+  },
+  {
+    "model": "portfolio.project",
+    "pk": 1,
+    "fields": {
+      "title": "Qorvli",
+      "slug": "qorvli",
+      "tagline": "Full-stack Django and PostgreSQL social network with authentication and post, comment and like CRUD.",
+      "summary": "A social networking app where people sign up, publish posts, comment, and like content. Built as a full-stack Django project on PostgreSQL.",
+      "architecture": "Django handles authentication, sessions and the post, comment and like models. PostgreSQL stores all relational data. Each write goes through a validated form so the CRUD paths stay consistent.",
+      "category": 1,
+      "tags": [
+        1,
+        2,
+        3
+      ],
+      "live_url": "",
+      "repo_url": "https://github.com/Mdali-1991/Qorvli",
+      "status": "published",
+      "featured": true,
+      "order": 1,
+      "meta_title": "Qorvli: Django and PostgreSQL social network",
+      "meta_description": "Full-stack social networking app with auth and post, comment and like CRUD.",
+      "created_at": "2026-12-30T00:00:00Z",
+      "updated_at": "2026-12-30T00:00:00Z"
+    }
+  },
+  {
+    "model": "portfolio.project",
+    "pk": 2,
+    "fields": {
+      "title": "Joy2Buy",
+      "slug": "joy2buy",
+      "tagline": "Full-stack Django e-commerce marketplace on PostgreSQL with QA role accounts.",
+      "summary": "A marketplace-style e-commerce app built with Django and PostgreSQL. It includes QA role accounts so the flows can be tested end to end.",
+      "architecture": "Django models and views cover the catalogue and account flows. PostgreSQL backs the data layer. Dedicated QA role accounts make it possible to test buying and selling paths without touching real customer data.",
+      "category": 2,
+      "tags": [
+        1,
+        2,
+        3
+      ],
+      "live_url": "",
+      "repo_url": "https://github.com/Md12Ali/Joy2buy",
+      "status": "published",
+      "featured": true,
+      "order": 2,
+      "meta_title": "Joy2Buy: Django e-commerce marketplace",
+      "meta_description": "Django and PostgreSQL e-commerce marketplace with QA role accounts.",
+      "created_at": "2026-12-30T00:00:00Z",
+      "updated_at": "2026-12-30T00:00:00Z"
+    }
+  },
+  {
+    "model": "portfolio.project",
+    "pk": 3,
+    "fields": {
+      "title": "Flavours Pan-Asian Food",
+      "slug": "flavours-pan-asian-food",
+      "tagline": "Dark-themed restaurant front-end with a dynamic menu, cart and Stripe checkout.",
+      "summary": "An interactive restaurant site for a Pan-Asian menu. Customers browse a dynamic menu, add dishes to a cart, and pay through Stripe checkout.",
+      "architecture": "A JavaScript front-end renders the menu and manages cart state. Stripe Checkout handles payment so card details never touch the site.",
+      "category": 2,
+      "tags": [
+        4,
+        5,
+        6
+      ],
+      "live_url": "https://flavoursfood.netlify.app",
+      "repo_url": "",
+      "status": "published",
+      "featured": true,
+      "order": 3,
+      "meta_title": "Flavours Pan-Asian Food: menu, cart and Stripe checkout",
+      "meta_description": "Dark-themed Pan-Asian restaurant site with dynamic menu, cart and Stripe checkout.",
+      "created_at": "2026-12-30T00:00:00Z",
+      "updated_at": "2026-12-30T00:00:00Z"
+    }
+  },
+  {
+    "model": "portfolio.project",
+    "pk": 4,
+    "fields": {
+      "title": "Awesome Design",
+      "slug": "awesome-design",
+      "tagline": "Design and portfolio showcase audited for responsiveness and validation.",
+      "summary": "A design and portfolio showcase built with hand-written HTML and CSS. It was audited for responsive layout and markup validation before release.",
+      "architecture": "Plain HTML and CSS with a mobile-first layout. The audit covered breakpoints and markup validation.",
+      "category": 3,
+      "tags": [
+        6,
+        7,
+        8
+      ],
+      "live_url": "https://ali-design.neocities.org",
+      "repo_url": "https://github.com/Md12Ali/Awesome-Design",
+      "status": "published",
+      "featured": true,
+      "order": 4,
+      "meta_title": "Awesome Design: responsive design showcase",
+      "meta_description": "Design and portfolio showcase audited for responsiveness and validation.",
+      "created_at": "2026-12-30T00:00:00Z",
+      "updated_at": "2026-12-30T00:00:00Z"
+    }
+  },
+  {
+    "model": "portfolio.project",
+    "pk": 5,
+    "fields": {
+      "title": "MAli Studio AI",
+      "slug": "mali-studio-ai",
+      "tagline": "Creative and AI-assisted studio tooling.",
+      "summary": "Studio tooling for creative work, with AI assistance built into the workflow.",
+      "architecture": "",
+      "category": 1,
+      "tags": [
+        10
+      ],
+      "live_url": "",
+      "repo_url": "https://github.com/Md12Ali/M-Ali-Studio-",
+      "status": "published",
+      "featured": false,
+      "order": 5,
+      "meta_title": "MAli Studio AI: AI-assisted creative tooling",
+      "meta_description": "Creative and AI-assisted studio tooling.",
+      "created_at": "2026-12-30T00:00:00Z",
+      "updated_at": "2026-12-30T00:00:00Z"
+    }
+  },
+  {
+    "model": "portfolio.project",
+    "pk": 6,
+    "fields": {
+      "title": "DRX Driving School",
+      "slug": "drx-driving-school",
+      "tagline": "Independent East London automatic tuition brand with a companion PWA concept.",
+      "summary": "The brand and booking presence for an independent automatic driving school in East London, with a companion progressive web app concept for learners.",
+      "architecture": "Brand and UI design paired with a PWA concept for installable, offline-friendly learner access.",
+      "category": 4,
+      "tags": [
+        9,
+        8
+      ],
+      "live_url": "",
+      "repo_url": "",
+      "status": "published",
+      "featured": false,
+      "order": 6,
+      "meta_title": "DRX Driving School: brand and PWA concept",
+      "meta_description": "Independent East London automatic driving tuition brand with a companion PWA concept.",
+      "created_at": "2026-12-30T00:00:00Z",
+      "updated_at": "2026-12-30T00:00:00Z"
+    }
+  },
+  {
+    "model": "portfolio.project",
+    "pk": 7,
+    "fields": {
+      "title": "Sylhet Ride",
+      "slug": "sylhet-ride",
+      "tagline": "Multi-vehicle ride-hailing and delivery web app concept.",
+      "summary": "A ride-hailing and delivery web app concept covering several vehicle types for a single city.",
+      "architecture": "",
+      "category": 1,
+      "tags": [],
+      "live_url": "https://sylhet-ride.onrender.com",
+      "repo_url": "",
+      "status": "published",
+      "featured": false,
+      "order": 7,
+      "meta_title": "Sylhet Ride: multi-vehicle ride-hailing concept",
+      "meta_description": "Multi-vehicle ride-hailing and delivery web app concept.",
+      "created_at": "2026-12-30T00:00:00Z",
+      "updated_at": "2026-12-30T00:00:00Z"
+    }
+  },
+  {
+    "model": "portfolio.casestudymetric",
+    "pk": 1,
+    "fields": {
+      "project": 1,
+      "label": "Features",
+      "value": "Auth, post, comment and like CRUD",
+      "order": 1
+    }
+  },
+  {
+    "model": "portfolio.casestudymetric",
+    "pk": 2,
+    "fields": {
+      "project": 1,
+      "label": "Database",
+      "value": "PostgreSQL",
+      "order": 2
+    }
+  },
+  {
+    "model": "portfolio.casestudymetric",
+    "pk": 3,
+    "fields": {
+      "project": 2,
+      "label": "Database",
+      "value": "PostgreSQL",
+      "order": 1
+    }
+  },
+  {
+    "model": "portfolio.casestudymetric",
+    "pk": 4,
+    "fields": {
+      "project": 2,
+      "label": "Accounts",
+      "value": "QA role accounts for testing",
+      "order": 2
+    }
+  },
+  {
+    "model": "portfolio.casestudymetric",
+    "pk": 5,
+    "fields": {
+      "project": 3,
+      "label": "Payments",
+      "value": "Stripe checkout",
+      "order": 1
+    }
+  },
+  {
+    "model": "portfolio.casestudymetric",
+    "pk": 6,
+    "fields": {
+      "project": 3,
+      "label": "Front-end",
+      "value": "Dynamic menu and cart",
+      "order": 2
+    }
+  },
+  {
+    "model": "portfolio.casestudymetric",
+    "pk": 7,
+    "fields": {
+      "project": 4,
+      "label": "QA",
+      "value": "Responsiveness and validation audited",
+      "order": 1
+    }
+  }
+]
