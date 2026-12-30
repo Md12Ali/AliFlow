@@ -66,9 +66,9 @@ python manage.py test portfolio
 ## Deploy to Render
 
 1. Push this repository to GitHub.
-2. In Render, create a Blueprint from `render.yaml`. It creates the web service `aliflow` and the PostgreSQL database `aliflow-db`, and generates `DJANGO_SECRET_KEY`.
+2. In Render, create a Blueprint from `render.yaml`, or create a free web service by hand and set `DATABASE_URL` to a Postgres connection string from any provider (for example Neon). Set `DJANGO_SECRET_KEY` to a long random value.
 3. Set `CONTACT_NOTIFY_EMAIL` (and `DJANGO_EMAIL_BACKEND` for a real mail provider) if you want enquiry emails. Set `INQUIRY_WEBHOOK_URL` for a webhook.
-4. After the first deploy, load the seed data once from the Render shell: `python manage.py loaddata portfolio/fixtures/projects.json`. Do not add this to `build.sh`, because it would overwrite admin edits on every deploy.
+4. The build runs `python manage.py seed_projects`, which loads the seven projects only when the database is empty, so admin edits are never overwritten.
 5. Add your custom domain in Render and update `DJANGO_CSRF_TRUSTED_ORIGINS` if it is not the `onrender.com` hostname.
 
 Render's free PostgreSQL instances are time-limited. Move the database to a paid plan before relying on it for enquiries.
