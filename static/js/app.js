@@ -1,5 +1,5 @@
 // Ali.codes front-end controller. Progressive enhancement: the page works without this file.
-// Motion respects prefers-reduced-motion; the 3D hero loads only when the device can handle it.
+// Motion respects prefers-reduced-motion; the Three.js project ring loads only on capable devices.
 
 document.documentElement.classList.add("js");
 
@@ -234,15 +234,19 @@ function initCaseStudies() {
   const projects = Object.fromEntries(JSON.parse(dataElement.textContent).map((project) => [project.slug, project]));
   let trigger = null;
 
+  const open = (slug, origin) => {
+    const project = projects[slug];
+    if (!project) return;
+    trigger = origin || null;
+    renderCase(content, project);
+    if (!dialog.open) dialog.showModal();
+  };
+
   document.querySelectorAll("[data-case-slug]").forEach((button) => {
-    button.addEventListener("click", () => {
-      const project = projects[button.dataset.caseSlug];
-      if (!project) return;
-      trigger = button;
-      renderCase(content, project);
-      dialog.showModal();
-    });
+    button.addEventListener("click", () => open(button.dataset.caseSlug, button));
   });
+  // The 3D ring dispatches this when a slab is clicked.
+  document.addEventListener("slab:open", (event) => open(event.detail, null));
 
   dialog.querySelector("[data-close]").addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", (event) => {
@@ -353,7 +357,7 @@ async function initHeroScene() {
 
   try {
     const { mountHero } = await import("./hero.js");
-    const controller = mountHero(canvas);
+    const controller = await mountHero(canvas);
     if (controller) canvas.classList.add("is-ready");
   } catch (error) {
     // CDN blocked or WebGL failed: the CSS gradient fallback stays on screen.

@@ -1,26 +1,23 @@
-/* Design tokens for Ali.codes. Dark, high-contrast, with cyan, violet and amber accents.
-   Text colours meet WCAG AA (4.5:1) on the base background; body copy is above 7:1. */
+/* Design tokens: "paper and signal". Light, editorial, one loud accent. */
 :root {
-  --color-bg: #07070d;
-  --color-bg-elev: #0e0e18;
-  --color-surface: rgba(255, 255, 255, 0.04);
-  --color-surface-strong: rgba(255, 255, 255, 0.08);
-  --color-border: rgba(255, 255, 255, 0.1);
-  --color-text: #f4f4f8;
-  --color-muted: #b9b9cc;
-  --color-cyan: #22d3ee;
-  --color-violet: #8b5cf6;
-  --color-amber: #f59e0b;
-  --color-danger: #fca5a5;
-  --color-success: #86efac;
+  --paper: #f1ede4;
+  --paper-raised: #fbf9f3;
+  --paper-deep: #e6dfd0;
+  --ink: #111010;
+  --ink-soft: #3a3833;
+  --muted: #6b675d;
+  --signal: #e8461e;
+  --signal-ink: #b93312;
+  --line: rgba(17, 16, 16, 0.16);
 
-  --gradient-brand: linear-gradient(120deg, var(--color-cyan) 0%, var(--color-violet) 55%, var(--color-amber) 100%);
-  --glow-cyan: 0 0 48px rgba(34, 211, 238, 0.18);
-  --glow-violet: 0 0 56px rgba(139, 92, 246, 0.2);
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
 
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 22px;
+  --text-sm: 0.875rem;
+  --text-base: 1.0625rem;
+  --text-lg: clamp(1.1rem, 1.6vw, 1.3rem);
+  --text-h2: clamp(2.1rem, 4.6vw, 3.6rem);
+  --text-display: clamp(3.1rem, 8.4vw, 7.6rem);
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -32,16 +29,7 @@
   --space-16: 4rem;
   --space-24: 6rem;
 
-  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --text-sm: clamp(0.875rem, 0.84rem + 0.15vw, 0.95rem);
-  --text-base: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
-  --text-lg: clamp(1.125rem, 1.05rem + 0.4vw, 1.3rem);
-  --text-h2: clamp(1.75rem, 1.4rem + 1.6vw, 2.6rem);
-  --text-display: clamp(2.4rem, 1.4rem + 4.2vw, 4.6rem);
-
-  --container: 1200px;
-  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --duration: 600ms;
-  --focus-ring: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-cyan);
+  --radius: 2px;
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --focus-ring: 3px solid var(--signal);
 }

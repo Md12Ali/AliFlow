@@ -4,24 +4,20 @@
 <div id="top"></div>
 
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero-visual" aria-hidden="true">
-    <canvas id="hero-canvas" class="hero-canvas" data-hero-canvas></canvas>
-    <div class="hero-fallback" data-speed="-0.12"></div>
-  </div>
+  <canvas class="hero-canvas" data-hero-canvas aria-hidden="true"></canvas>
   <div class="container hero-copy">
-    <p class="eyebrow reveal">Django developer &middot; Driving instructor</p>
-    <h1 id="hero-title" class="display reveal">
-      I build web apps for real businesses, and I know what a <span class="underline">clear route</span> looks like.
-    </h1>
+    <p class="eyebrow reveal">Full-stack developer &middot; Brand designer &middot; Driving instructor</p>
+    <h1 id="hero-title" class="display reveal">Web products built to <em>work</em>, designed to be remembered.</h1>
     <p class="lead reveal">
-      I work full-stack with Django, Python, PostgreSQL and JavaScript. I also teach people to drive every week, so I am used to explaining things plainly and checking the details that matter.
+      Django back ends, clean interfaces, and motion where it earns its place. Scroll to turn the ring, then open any project.
     </p>
     <div class="cta-row reveal">
-      <a class="btn btn-primary magnetic" href="#work">See the work</a>
-      <a class="btn btn-ghost magnetic" href="#contact">Start a project</a>
+      <a class="btn btn-primary" href="#work">See the work</a>
+      <a class="btn btn-ghost" href="#contact">Start a project</a>
     </div>
     <p class="api-status reveal" id="api-status" role="status">Checking the live project API&hellip;</p>
   </div>
+  <p class="hero-hint" aria-hidden="true">Scroll to turn the ring</p>
 </section>
 
 <section class="section" aria-labelledby="numbers-title">
@@ -31,7 +27,7 @@
       <div class="reveal"><dt>Projects in this portfolio</dt><dd>{{ projects|length }}</dd></div>
       <div class="reveal"><dt>Automated tests on this site</dt><dd>13</dd></div>
       <div class="reveal"><dt>Back end</dt><dd>Django 5.2 with a JSON API</dd></div>
-      <div class="reveal"><dt>Database</dt><dd>PostgreSQL, with SQLite for local work</dd></div>
+      <div class="reveal"><dt>Database</dt><dd>PostgreSQL, SQLite locally</dd></div>
     </dl>
   </div>
 </section>
@@ -40,8 +36,8 @@
   <div class="container">
     <header class="section-head reveal">
       <p class="eyebrow">01 &middot; Selected work</p>
-      <h2 id="work-title">Things I have built</h2>
-      <p class="muted">Every project has a repo or a live link. Open a case study to see the architecture and what I built myself.</p>
+      <h2 id="work-title">Seven projects, each with a case study</h2>
+      <p class="muted">Every project has a live link or a repository. Open a case study for the architecture and the decisions behind it.</p>
     </header>
 
     <div class="filters" role="group" aria-label="Filter projects by category">
@@ -50,7 +46,7 @@
       <button type="button" class="chip" data-filter="{{ category.slug }}" aria-pressed="false">{{ category.name }}</button>
       {% endfor %}
     </div>
-    <p id="showcase-count" class="muted count" aria-live="polite">Showing {{ projects|length }} projects</p>
+    <p id="showcase-count" class="count" aria-live="polite">Showing {{ projects|length }} projects</p>
 
     <div class="grid-cards">
       {% for project in projects %}
@@ -93,14 +89,14 @@
   <div class="container about-grid">
     <div class="reveal">
       <p class="eyebrow">02 &middot; About</p>
-      <h2 id="about-title">Developer first, driving instructor by trade</h2>
+      <h2 id="about-title">Developer first. Driving instructor by trade.</h2>
     </div>
     <div class="reveal about-copy">
       <p>
-        I hold a Level 5 Diploma in Web Application Development, and most of my work is Django back ends with clean front ends on top.
+        I hold a Level 5 Diploma in Web Application Development. Most of my work is Django back ends with clean front ends on top, shipped with tests and a deploy I can explain.
       </p>
       <p>
-        I also teach automatic driving lessons. That shapes how I work: I ask before I assume, I write down what we agreed, and I explain every step in words a client can follow.
+        I also teach automatic driving lessons every week. That shapes how I work: I confirm the details before I build, I write down what we agreed, and I explain each step in words a client can follow.
       </p>
     </div>
   </div>
@@ -115,7 +111,7 @@
     <div class="bento">
       <article class="bento-tile bento-wide reveal">
         <h3>Front end</h3>
-        <ul class="tags"><li>HTML5</li><li>CSS custom properties</li><li>Responsive CSS Grid</li><li>JavaScript (ES modules)</li><li>Three.js</li></ul>
+        <ul class="tags"><li>HTML5</li><li>CSS custom properties</li><li>CSS Grid</li><li>JavaScript (ES modules)</li><li>Three.js</li></ul>
       </article>
       <article class="bento-tile reveal">
         <h3>Back end</h3>
@@ -127,11 +123,11 @@
       </article>
       <article class="bento-tile reveal">
         <h3>Design</h3>
-        <ul class="tags"><li>Design tokens</li><li>Brand identity</li><li>Dark theme, WCAG AA</li></ul>
+        <ul class="tags"><li>Design tokens</li><li>Brand identity</li><li>Dark and light themes</li></ul>
       </article>
       <article class="bento-tile bento-wide reveal">
         <h3>Checks before launch</h3>
-        <ul class="tags"><li>HTML validation</li><li>Reduced-motion support</li><li>Keyboard and focus checks</li><li>Django test suite</li><li>manage.py check</li></ul>
+        <ul class="tags"><li>Keyboard and focus checks</li><li>Reduced-motion support</li><li>Django test suite</li><li>manage.py check</li><li>Security headers and CSRF</li></ul>
       </article>
     </div>
   </div>
@@ -145,9 +141,9 @@
     </header>
     <ol class="steps">
       <li class="step reveal"><span class="step-num">01</span><h3>Talk</h3><p>We agree the goal, the users and the budget in writing before anything is built.</p></li>
-      <li class="step reveal"><span class="step-num">02</span><h3>Plan</h3><p>I sketch the data model and the pages before I write code.</p></li>
+      <li class="step reveal"><span class="step-num">02</span><h3>Plan</h3><p>I sketch the data model and the pages before I write any code.</p></li>
       <li class="step reveal"><span class="step-num">03</span><h3>Build</h3><p>A Django back end and a clean front end, shipped in small steps you can test.</p></li>
-      <li class="step reveal"><span class="step-num">04</span><h3>Check</h3><p>Tests, keyboard use and mobile screens, checked before you see it.</p></li>
+      <li class="step reveal"><span class="step-num">04</span><h3>Check</h3><p>Tests, keyboard use and phone screens, checked before you see it.</p></li>
       <li class="step reveal"><span class="step-num">05</span><h3>Launch</h3><p>Deployed with secrets kept out of the code, then handed over with a short walkthrough.</p></li>
     </ol>
   </div>
@@ -239,7 +235,7 @@
         <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
       </div>
 
-      <button type="submit" class="btn btn-primary magnetic" id="inquiry-submit">Send enquiry</button>
+      <button type="submit" class="btn btn-primary" id="inquiry-submit">Send enquiry</button>
     </form>
   </div>
 </section>
